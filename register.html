@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-900 text-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCycle AI - Register</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .glass {
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(74, 222, 128, 0.25);
+        }
+        .input-focus:focus {
+            border-color: #4ade80;
+            box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.15);
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen bg-slate-950">
+
+<div class="glass p-10 rounded-3xl w-full max-w-md mx-4">
+
+    <!-- LOGO -->
+    <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold tracking-tighter text-emerald-400">EcoCycle AI</h1>
+        <p class="text-slate-400 mt-2 text-lg">Join the movement for a cleaner India</p>
+    </div>
+
+    <!-- ERROR MESSAGE -->
+    {% if error %}
+    <div class="bg-red-500/10 border border-red-500 text-red-400 px-5 py-3 rounded-2xl mb-6 text-sm flex items-center gap-3">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- 🔥 FORM (IMPORTANT FIX HERE) -->
+    <form method="POST" action="/register" class="space-y-6">
+
+        <!-- PHONE -->
+        <div>
+            <label class="text-xs text-slate-400 block mb-1.5">PHONE NUMBER</label>
+            <input type="tel" name="phone" placeholder="98765 43210" required
+                   class="w-full p-4 bg-slate-800 border border-slate-700 rounded-2xl focus:outline-none input-focus text-white placeholder:text-slate-500">
+        </div>
+
+        <!-- EMAIL -->
+        <div>
+            <label class="text-xs text-slate-400 block mb-1.5">EMAIL (OPTIONAL)</label>
+            <input type="email" name="email" placeholder="you@example.com"
+                   class="w-full p-4 bg-slate-800 border border-slate-700 rounded-2xl focus:outline-none input-focus text-white placeholder:text-slate-500">
+        </div>
+
+        <!-- PASSWORD -->
+        <div>
+            <label class="text-xs text-slate-400 block mb-1.5">PASSWORD</label>
+            <input type="password" name="password" placeholder="Create strong password" required
+                   class="w-full p-4 bg-slate-800 border border-slate-700 rounded-2xl focus:outline-none input-focus text-white placeholder:text-slate-500">
+        </div>
+
+        <!-- ROLE -->
+        <div>
+            <label class="text-xs text-slate-400 block mb-1.5">I AM A</label>
+            <select name="role"
+                    class="w-full p-4 bg-slate-800 border border-slate-700 rounded-2xl focus:outline-none input-focus text-white">
+                <option value="user">Citizen / Everyday Recycler</option>
+                <option value="picker">Waste Picker / Community Volunteer</option>
+            </select>
+        </div>
+
+        <!-- BUTTON -->
+        <button type="submit"
+                class="w-full bg-emerald-600 hover:bg-emerald-500 transition-all duration-300 py-4 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 shadow-lg shadow-emerald-500/30">
+            <i class="fa-solid fa-leaf"></i>
+            Create My Eco Account
+        </button>
+
+    </form>
+
+    <!-- LOGIN LINK -->
+    <p class="text-center text-slate-500 mt-8 text-sm">
+        Already part of the movement?
+        <a href="/login" class="text-emerald-400 hover:text-emerald-300 font-medium">Login here →</a>
+    </p>
+
+</div>
+
+</body>
+</html>
